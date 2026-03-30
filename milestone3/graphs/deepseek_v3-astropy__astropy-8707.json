@@ -1,0 +1,461 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "astropy__astropy-8707",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/astropy/io/fits"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        2,
+        8,
+        15
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "2:think"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/astropy/io/fits/header.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "3:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/astropy/io/fits/header.py",
+        "view_range": [
+          329,
+          397
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "4:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/astropy/io/fits/header.py",
+        "old_str": "@classmethod\n    def fromstring(cls, data, sep=''):\n        \"\"\"\n        Creates an HDU header from a byte string containing the entire header\n        data.\n\n        Parameters\n        ----------\n        data : str\n           String containing the entire header.\n\n        sep : str, optional\n            The string separating cards from each other, such as a newline.  By\n            default there is no card separator (as is the case in a raw FITS\n            file).\n\n        Returns\n        -------\n        header\n            A new `Header` instance.\n        \"\"\"\n\n        cards = []\n\n        # If the card separator contains characters that may validly appear in\n        # a card, the only way to unambiguously distinguish between cards is to\n        # require that they be Card.length long.  However, if the separator\n        # contains non-valid characters (namely \\n) the cards may be split\n        # immediately at the separator\n        require_full_cardlength = set(sep).issubset(VALID_HEADER_CHARS)\n\n        # Split the header into individual cards\n        idx = 0\n        image = []\n\n        while idx < len(data):\n            if require_full_cardlength:\n                end_idx = idx + Card.length\n            else:\n                try:\n                    end_idx = data.index(sep, idx)\n                except ValueError:\n                    end_idx = len(data)\n\n            next_image = data[idx:end_idx]\n            idx = end_idx + len(sep)\n\n            if image:\n                if next_image[:8] == 'CONTINUE':\n                    image.append(next_image)\n                    continue\n                cards.append(Card.fromstring(''.join(image)))\n\n            if require_full_cardlength:\n                if next_image == END_CARD:\n                    image = []\n                    break\n            else:\n                if next_image.split(sep)[0].rstrip() == 'END':\n                    image = []\n                    break\n\n            image = [next_image]\n\n        # Add the last image that was found before the end, if any\n        if image:\n            cards.append(Card.fromstring(''.join(image)))\n\n        return cls._fromcards(cards)",
+        "new_str": "@classmethod\n    def fromstring(cls, data, sep=''):\n        \"\"\"\n        Creates an HDU header from a string or bytes containing the entire header\n        data.\n\n        Parameters\n        ----------\n        data : str or bytes\n           String or bytes containing the entire header. If bytes, it is assumed\n           to be ASCII-encoded.\n\n        sep : str, optional\n            The string separating cards from each other, such as a newline.  By\n            default there is no card separator (as is the case in a raw FITS\n            file).\n\n        Returns\n        -------\n        header\n            A new `Header` instance.\n        \"\"\"\n\n        if isinstance(data, bytes):\n            data = data.decode('ascii')\n\n        cards = []\n\n        # If the card separator contains characters that may validly appear in\n        # a card, the only way to unambiguously distinguish between cards is to\n        # require that they be Card.length long.  However, if the separator\n        # contains non-valid characters (namely \\n) the cards may be split\n        # immediately at the separator\n        require_full_cardlength = set(sep).issubset(VALID_HEADER_CHARS)\n\n        # Split the header into individual cards\n        idx = 0\n        image = []\n\n        while idx < len(data):\n            if require_full_cardlength:\n                end_idx = idx + Card.length\n            else:\n                try:\n                    end_idx = data.index(sep, idx)\n                except ValueError:\n                    end_idx = len(data)\n\n            next_image = data[idx:end_idx]\n            idx = end_idx + len(sep)\n\n            if image:\n                if next_image[:8] == 'CONTINUE':\n                    image.append(next_image)\n                    continue\n                cards.append(Card.fromstring(''.join(image)))\n\n            if require_full_cardlength:\n                if next_image == END_CARD:\n                    image = []\n                    break\n            else:\n                if next_image.split(sep)[0].rstrip() == 'END':\n                    image = []\n                    break\n\n            image = [next_image]\n\n        # Add the last image that was found before the end, if any\n        if image:\n            cards.append(Card.fromstring(''.join(image)))\n\n        return cls._fromcards(cards)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "5:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/astropy/io/fits/card.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "6:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/astropy/io/fits/card.py",
+        "view_range": [
+          547,
+          559
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "7:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/astropy/io/fits/card.py",
+        "old_str": "    @classmethod\n    def fromstring(cls, image):\n        \"\"\"\n        Construct a `Card` object from a (raw) string. It will pad the string\n        if it is not the length of a card image (80 columns).  If the card\n        image is longer than 80 columns, assume it contains ``CONTINUE``\n        card(s).\n        \"\"\"\n\n        card = cls()\n        card._image = _pad(image)\n        card._verified = False\n        return card",
+        "new_str": "    @classmethod\n    def fromstring(cls, image):\n        \"\"\"\n        Construct a `Card` object from a (raw) string or bytes. It will pad the string\n        if it is not the length of a card image (80 columns).  If the card\n        image is longer than 80 columns, assume it contains ``CONTINUE``\n        card(s).\n\n        Parameters\n        ----------\n        image : str or bytes\n            String or bytes containing the card image. If bytes, it is assumed\n            to be ASCII-encoded.\n        \"\"\"\n\n        if isinstance(image, bytes):\n            image = image.decode('ascii')\n\n        card = cls()\n        card._image = _pad(image)\n        card._verified = False\n        return card",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        9
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "8:str_replace_editor: str_replace"
+    },
+    {
+      "label": "echo",
+      "args": [
+        "from astropy.io.fits import Header, Card\n\n# Test Header.fromstring with bytes input\nheader_bytes = b'SIMPLE  =                    T / file does conform to FITS standard             '\nheader = Header.fromstring(header_bytes)\nprint('Header.fromstring with bytes input:', header)\n\n# Test Header.fromstring with str input\nheader_str = 'SIMPLE  =                    T / file does conform to FITS standard             '\nheader = Header.fromstring(header_str)\nprint('Header.fromstring with str input:', header)\n\n# Test Card.fromstring with bytes input\ncard_bytes = b'SIMPLE  =                    T / file does conform to FITS standard             '\ncard = Card.fromstring(card_bytes)\nprint('Card.fromstring with bytes input:', card)\n\n# Test Card.fromstring with str input\ncard_str = 'SIMPLE  =                    T / file does conform to FITS standard             '\ncard = Card.fromstring(card_str)\nprint('Card.fromstring with str input:', card)",
+        ">",
+        "test_fits_header.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "",
+      "command": "echo",
+      "subcommand": "",
+      "id": "9:echo"
+    },
+    {
+      "label": "python",
+      "args": [
+        "test_fits_header.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        11
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "10:python"
+    },
+    {
+      "label": "python",
+      "args": [
+        "test_fits_header_edge_cases.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        12
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "11:python"
+    },
+    {
+      "label": "str_replace_editor: create",
+      "args": {
+        "path": "/testbed/test_fits_header_edge_cases.py",
+        "file_text": "from astropy.io.fits import Header, Card\n\n# Edge Case 1: Empty Input\ntry:\n    header_empty_bytes = b\"\"\n    header = Header.fromstring(header_empty_bytes)\n    print(\"Edge Case 1 (Empty Bytes):\", header)\nexcept Exception as e:\n    print(\"Edge Case 1 (Empty Bytes) Error:\", e)\n\ntry:\n    header_empty_str = \"\"\n    header = Header.fromstring(header_empty_str)\n    print(\"Edge Case 1 (Empty Str):\", header)\nexcept Exception as e:\n    print(\"Edge Case 1 (Empty Str) Error:\", e)\n\n# Edge Case 2: Non-ASCII Bytes\ntry:\n    header_non_ascii = b\"SIMPLE  =                    T / file does conform to FITS standard \\xff\"\n    header = Header.fromstring(header_non_ascii)\n    print(\"Edge Case 2 (Non-ASCII Bytes):\", header)\nexcept Exception as e:\n    print(\"Edge Case 2 (Non-ASCII Bytes) Error:\", e)\n\n# Edge Case 3: Invalid Card Data\ntry:\n    card_invalid = \"INVALID_CARD_DATA\"\n    card = Card.fromstring(card_invalid)\n    print(\"Edge Case 3 (Invalid Card):\", card)\nexcept Exception as e:\n    print(\"Edge Case 3 (Invalid Card) Error:\", e)"
+      },
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        13
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "create",
+      "id": "12:str_replace_editor: create"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/test_fits_header_edge_cases.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        14
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "13:python"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        16,
+        18
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "14:submit"
+    },
+    {
+      "label": "rm",
+      "args": [
+        "/testbed/test_fits_header.py",
+        "/testbed/test_fits_header_edge_cases.py"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        17
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "15:rm"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:think",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "1:str_replace_editor: view",
+      "target": "3:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "1:str_replace_editor: view",
+      "target": "6:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:think",
+      "target": "3:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "2:think",
+      "target": "8:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "16",
+      "type": "exec",
+      "source": "2:think",
+      "target": "14:submit",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:str_replace_editor: view",
+      "target": "4:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "3:str_replace_editor: view",
+      "target": "4:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:str_replace_editor: view",
+      "target": "5:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:str_replace_editor: str_replace",
+      "target": "6:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:str_replace_editor: view",
+      "target": "7:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "6:str_replace_editor: view",
+      "target": "7:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "7:str_replace_editor: view",
+      "target": "2:think",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "8:str_replace_editor: str_replace",
+      "target": "9:echo",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "9:echo",
+      "target": "10:python",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "10:python",
+      "target": "11:python",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "11:python",
+      "target": "12:str_replace_editor: create",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "12:str_replace_editor: create",
+      "target": "13:python",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "13:python",
+      "target": "2:think",
+      "key": 0
+    },
+    {
+      "label": "17",
+      "type": "exec",
+      "source": "14:submit",
+      "target": "15:rm",
+      "key": 0
+    },
+    {
+      "label": "18",
+      "type": "exec",
+      "source": "15:rm",
+      "target": "14:submit",
+      "key": 0
+    }
+  ]
+}

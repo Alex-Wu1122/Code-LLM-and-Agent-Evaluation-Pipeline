@@ -1,0 +1,26 @@
+{
+  "deepseek-v3": {
+    "django__django-13933": 8,
+    "matplotlib__matplotlib-26113": 16,
+    "sphinx-doc__sphinx-7889": 12,
+    "astropy__astropy-8707": 19,
+    "django__django-11999": 27,
+    "django__django-12774": 48,
+    "django__django-12965": 14,
+    "django__django-13033": 21,
+    "django__django-13512": 4,
+    "django__django-14787": 16,
+    "pydata__xarray-7229": 10,
+    "pytest-dev__pytest-7324": 13
+  },
+  "gpt-5-mini": {
+    "django__django-11333": 34,
+    "django__django-15731": 15,
+    "django__django-13089": 43,
+    "matplotlib__matplotlib-20488": 88,
+    "pydata__xarray-4695": 38,
+    "sphinx-doc__sphinx-9258": 26,
+    "sympy__sympy-18698": 43,
+    "sympy__sympy-23413": 121
+  }
+}

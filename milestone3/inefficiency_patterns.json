@@ -1,0 +1,122 @@
+{
+  "gpt-5-mini": {
+    "django__django-11333": {
+      "Status": "resolved",
+      "Patterns": [
+        "flip_flop",
+        "scroll_behavior",
+        "abandonment"
+      ]
+    },
+    "django__django-15731": {
+      "Status": "resolved",
+      "Patterns": [
+        "scroll_behavior"
+      ]
+    },
+    "django__django-13089": {
+      "Status": "unresolved",
+      "Patterns": [
+        "repeat_failed_edit",
+        "scroll_behavior"
+      ]
+    },
+    "matplotlib__matplotlib-20488": {
+      "Status": "unresolved",
+      "Patterns": [
+        "flip_flop",
+        "scroll_behavior",
+        "abandonment"
+      ]
+    },
+    "pydata__xarray-4695": {
+      "Status": "unresolved",
+      "Patterns": [
+        "repeat_failed_edit",
+        "flip_flop",
+        "abandonment"
+      ]
+    },
+    "sphinx-doc__sphinx-9258": {
+      "Status": "unresolved",
+      "Patterns": [
+        "flip_flop"
+      ]
+    },
+    "sympy__sympy-18698": {
+      "Status": "unresolved",
+      "Patterns": [
+        "flip_flop",
+        "abandonment"
+      ]
+    },
+    "sympy__sympy-23413": {
+      "Status": "unresolved",
+      "Patterns": [
+        "flip_flop"
+      ]
+    }
+  },
+  "deepseek-v3": {
+    "django__django-13933": {
+      "Status": "resolved",
+      "Patterns": []
+    },
+    "matplotlib__matplotlib-26113": {
+      "Status": "resolved",
+      "Patterns": [
+        "repeat_failed_edit",
+        "scroll_behavior",
+        "zoom_out"
+      ]
+    },
+    "sphinx-doc__sphinx-7889": {
+      "Status": "resolved",
+      "Patterns": []
+    },
+    "astropy__astropy-8707": {
+      "Status": "unresolved",
+      "Patterns": []
+    },
+    "django__django-11999": {
+      "Status": "unresolved",
+      "Patterns": [
+        "flip_flop",
+        "scroll_behavior"
+      ]
+    },
+    "django__django-12774": {
+      "Status": "unresolved",
+      "Patterns": [
+        "repeat_failed_edit",
+        "scroll_behavior"
+      ]
+    },
+    "django__django-12965": {
+      "Status": "unresolved",
+      "Patterns": []
+    },
+    "django__django-13033": {
+      "Status": "unresolved",
+      "Patterns": [
+        "scroll_behavior"
+      ]
+    },
+    "django__django-13512": {
+      "Status": "unresolved",
+      "Patterns": []
+    },
+    "django__django-14787": {
+      "Status": "unresolved",
+      "Patterns": []
+    },
+    "pydata__xarray-7229": {
+      "Status": "unresolved",
+      "Patterns": []
+    },
+    "pytest-dev__pytest-7324": {
+      "Status": "unresolved",
+      "Patterns": []
+    }
+  }
+}

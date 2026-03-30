@@ -1,0 +1,353 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "django__django-12965",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/query.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/query.py",
+        "view_range": [
+          724,
+          751
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/db/models/query.py",
+        "old_str": "    def delete(self):\n        \"\"\"Delete the records in the current QuerySet.\"\"\"\n        self._not_support_combined_queries('delete')\n        assert not self.query.is_sliced, \\\n            \"Cannot use 'limit' or 'offset' with delete.\"\n\n        if self._fields is not None:\n            raise TypeError(\"Cannot call delete() after .values() or .values_list()\")\n\n        del_query = self._chain()\n\n        # The delete is actually 2 queries - one to find related objects,\n        # and one to delete. Make sure that the discovery of related\n        # objects is performed on the same database as the deletion.\n        del_query._for_write = True\n\n        # Disable non-supported fields.\n        del_query.query.select_for_update = False\n        del_query.query.select_related = False\n        del_query.query.clear_ordering(force_empty=True)\n\n        collector = Collector(using=del_query.db)\n        collector.collect(del_query)\n        deleted, _rows_count = collector.delete()\n\n        # Clear the result cache, in case this QuerySet gets reused.\n        self._result_cache = None\n        return deleted, _rows_count",
+        "new_str": "    def delete(self):\n        \"\"\"Delete the records in the current QuerySet.\"\"\"\n        self._not_support_combined_queries('delete')\n        assert not self.query.is_sliced, \\\n            \"Cannot use 'limit' or 'offset' with delete.\"\n\n        if self._fields is not None:\n            raise TypeError(\"Cannot call delete() after .values() or .values_list()\")\n\n        del_query = self._chain()\n\n        # The delete is actually 2 queries - one to find related objects,\n        # and one to delete. Make sure that the discovery of related\n        # objects is performed on the same database as the deletion.\n        del_query._for_write = True\n\n        # Disable non-supported fields.\n        del_query.query.select_for_update = False\n        del_query.query.select_related = False\n        del_query.query.clear_ordering(force_empty=True)\n            \n        # Check if this is a \"full table\" deletion (no filters)\n        if not (del_query.query.where or del_query.query.low_mark or del_query.query.high_mark):\n            # Fast path - tell collector to do simple DELETE FROM\n            collector = Collector(using=del_query.db, fast_delete=True)\n        else:\n            # Regular path with potential WHERE conditions\n            collector = Collector(using=del_query.db)\n            \n        collector.collect(del_query)\n        deleted, _rows_count = collector.delete()\n\n        # Clear the result cache, in case this QuerySet gets reused.\n        self._result_cache = None\n        return deleted, _rows_count",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "2:str_replace_editor: str_replace"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        3,
+        12
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "3:think"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        4,
+        13
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "4:submit"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/deletion.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "5:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/deletion.py",
+        "view_range": [
+          379,
+          447
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "6:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/db/models/deletion.py",
+        "old_str": "    def __init__(self, using):\n        self.using = using\n        # Initially, {model: {instances}}, later becomes {model: set(instances)}\n        self.data = defaultdict(set)\n        self.dependencies = defaultdict(set)  # {model: {models}}\n        self.field_updates = defaultdict(dict)  # {model: {(field, value): {instances}}}\n        # fast_deletes is a list of queryset instances that should be deleted.\n        self.fast_deletes = []\n        # restricted_objects is a dictionary mapping restricted models to a set of\n        # fields that would break access to the related objects if deleted.\n        self.restricted_objects = defaultdict(dict)\n        self._collected_objects = defaultdict(list)",
+        "new_str": "    def __init__(self, using, fast_delete=False):\n        self.using = using\n        self.fast_delete = fast_delete\n        # Initially, {model: {instances}}, later becomes {model: set(instances)}\n        self.data = defaultdict(set)\n        self.dependencies = defaultdict(set)  # {model: {models}}\n        self.field_updates = defaultdict(dict)  # {model: {(field, value): {instances}}}\n        # fast_deletes is a list of queryset instances that should be deleted.\n        self.fast_deletes = []\n        # restricted_objects is a dictionary mapping restricted models to a set of\n        # fields that would break access to the related objects if deleted.\n        self.restricted_objects = defaultdict(dict)\n        self._collected_objects = defaultdict(list)",
+        "edit_status": "failure: not found"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "7:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/db/models/deletion.py",
+        "old_str": "class Collector:\n    def __init__(self, using):\n        self.using = using\n        # Initially, {model: {instances}}, later becomes {model: set(instances)}\n        self.data = defaultdict(set)\n        self.dependencies = defaultdict(set)  # {model: {models}}\n        self.field_updates = defaultdict(dict)  # {model: {(field, value): {instances}}}\n        # fast_deletes is a list of queryset instances that should be deleted.\n        self.fast_deletes = []\n        # restricted_objects is a dictionary mapping restricted models to a set of\n        # fields that would break access to the related objects if deleted.\n        self.restricted_objects = defaultdict(dict)\n        self._collected_objects = defaultdict(list)",
+        "new_str": "class Collector:\n    def __init__(self, using, fast_delete=False):\n        self.using = using\n        self.fast_delete = fast_delete\n        # Initially, {model: {instances}}, later becomes {model: set(instances)}\n        self.data = defaultdict(set)\n        self.dependencies = defaultdict(set)  # {model: {models}}\n        self.field_updates = defaultdict(dict)  # {model: {(field, value): {instances}}}\n        # fast_deletes is a list of queryset instances that should be deleted.\n        self.fast_deletes = []\n        # restricted_objects is a dictionary mapping restricted models to a set of\n        # fields that would break access to the related objects if deleted.\n        self.restricted_objects = defaultdict(dict)\n        self._collected_objects = defaultdict(list)",
+        "edit_status": "failure: not found"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "8:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/deletion.py",
+        "view_range": [
+          79,
+          90
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        9
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "9:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/db/models/deletion.py",
+        "old_str": "    def __init__(self, using):\n        self.using = using\n        # Initially, {model: {instances}}, later values become lists.\n        self.data = defaultdict(set)\n        # {model: {(field, value): {instances}}}\n        self.field_updates = defaultdict(partial(defaultdict, set))\n        # {model: {field: {instances}}}\n        self.restricted_objects = defaultdict(partial(defaultdict, set))\n        # fast_deletes is a list of queryset-likes that can be deleted without\n        # fetching the objects into memory.\n        self.fast_deletes = []",
+        "new_str": "    def __init__(self, using, fast_delete=False):\n        self.using = using\n        self.fast_delete = fast_delete\n        # Initially, {model: {instances}}, later values become lists.\n        self.data = defaultdict(set)\n        # {model: {(field, value): {instances}}}\n        self.field_updates = defaultdict(partial(defaultdict, set))\n        # {model: {field: {instances}}}\n        self.restricted_objects = defaultdict(partial(defaultdict, set))\n        # fast_deletes is a list of queryset-likes that can be deleted without\n        # fetching the objects into memory.\n        self.fast_deletes = []",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "10:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/db/models/deletion.py",
+        "old_str": "    def delete(self):\n        # sort instance collections\n        for model, instances in self.data.items():\n            self.data[model] = sorted(instances, key=attrgetter(\"pk\"))\n\n        # if possible, bring the models in an order suitable for databases that\n        # don't support transactions or cannot defer constraint checks until the\n        # end of a transaction.\n        self.sort()\n        # number of objects deleted for each model label\n        deleted_counter = Counter()\n\n        # Optimize for the case with a single obj and no dependencies\n        if len(self.data) == 1 and len(instances) == 1:\n            instance = list(instances)[0]\n            if self.can_fast_delete(instance):\n                with transaction.mark_for_rollback_on_error():\n                    count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)\n                setattr(instance, model._meta.pk.attname, None)\n                return count, {model._meta.label: count}",
+        "new_str": "    def delete(self):\n        # Handle fast path for full table deletes\n        if getattr(self, 'fast_delete', False) and len(self.data) == 1:\n            model, instances = next(iter(self.data.items()))\n            if not model._meta.auto_created and not instances:\n                with transaction.mark_for_rollback_on_error():\n                    count = sql.DeleteQuery(model).delete_batch([], self.using)\n                return count, {model._meta.label: count}\n\n        # sort instance collections\n        for model, instances in self.data.items():\n            self.data[model] = sorted(instances, key=attrgetter(\"pk\"))\n\n        # if possible, bring the models in an order suitable for databases that\n        # don't support transactions or cannot defer constraint checks until the\n        # end of a transaction.\n        self.sort()\n        # number of objects deleted for each model label\n        deleted_counter = Counter()\n\n        # Optimize for the case with a single obj and no dependencies\n        if len(self.data) == 1 and len(instances) == 1:\n            instance = list(instances)[0]\n            if self.can_fast_delete(instance):\n                with transaction.mark_for_rollback_on_error():\n                    count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)\n                setattr(instance, model._meta.pk.attname, None)\n                return count, {model._meta.label: count}",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        11
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "11:str_replace_editor: str_replace"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: str_replace",
+      "target": "3:think",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:think",
+      "target": "4:submit",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "3:think",
+      "target": "4:submit",
+      "key": 1
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:submit",
+      "target": "5:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:str_replace_editor: view",
+      "target": "6:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "5:str_replace_editor: view",
+      "target": "6:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "type": "hier",
+      "source": "5:str_replace_editor: view",
+      "target": "9:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:str_replace_editor: view",
+      "target": "7:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "7:str_replace_editor: str_replace",
+      "target": "8:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "8:str_replace_editor: str_replace",
+      "target": "9:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "9:str_replace_editor: view",
+      "target": "10:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "10:str_replace_editor: str_replace",
+      "target": "11:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "11:str_replace_editor: str_replace",
+      "target": "3:think",
+      "key": 0
+    }
+  ]
+}

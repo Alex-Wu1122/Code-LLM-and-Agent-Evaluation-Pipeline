@@ -1,0 +1,55 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "django__django-13512",
+    "debug_difficulty": "<15 min fix"
+  },
+  "nodes": [
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "0:think"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:think",
+      "target": "0:think",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "0:think",
+      "target": "0:think",
+      "key": 1
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "0:think",
+      "target": "0:think",
+      "key": 2
+    }
+  ]
+}

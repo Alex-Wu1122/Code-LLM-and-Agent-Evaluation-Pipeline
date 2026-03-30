@@ -1,0 +1,330 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "django__django-14787",
+    "debug_difficulty": "<15 min fix"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/utils/decorators.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: create",
+      "args": {
+        "path": "/testbed/reproduce_error.py",
+        "file_text": "from django.utils.decorators import method_decorator\nfrom functools import wraps\n\ndef logger(func):\n    @wraps(func)\n    def inner(*args, **kwargs):\n        try:\n            result = func(*args, **kwargs)\n        except Exception as e:\n            result = str(e)\n        finally:\n            print(f\"{func.__name__} called with args: {args} and kwargs: {kwargs} resulting: {result}\")\n        return result\n    return inner\n\nclass Test:\n    @method_decorator(logger)\n    def hello_world(self):\n        return \"hello\"\n\n# This should raise an AttributeError as described in the PR\ntest = Test()\ntest.hello_world()"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "create",
+      "id": "2:str_replace_editor: create"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/reproduce_error.py"
+      ],
+      "flags": {},
+      "phases": [
+        "localization",
+        "validation",
+        "validation",
+        "validation",
+        "validation"
+      ],
+      "step_indices": [
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "3:python"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/utils/decorators.py",
+        "old_str": "        bound_method = partial(method.__get__(self, type(self)))\n        for dec in decorators:\n            bound_method = dec(bound_method)\n        return bound_method(*args, **kwargs)",
+        "new_str": "        bound_method = partial(method.__get__(self, type(self)))\n        for dec in decorators:\n            bound_method = dec(bound_method)\n        # Preserve the original method's attributes\n        update_wrapper(bound_method, method.__get__(self, type(self)))\n        return bound_method(*args, **kwargs)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "4:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/utils/decorators.py",
+        "old_str": "        bound_method = partial(method.__get__(self, type(self)))\n        for dec in decorators:\n            bound_method = dec(bound_method)\n        # Preserve the original method's attributes\n        update_wrapper(bound_method, method.__get__(self, type(self)))\n        return bound_method(*args, **kwargs)",
+        "new_str": "        original_method = method.__get__(self, type(self))\n        bound_method = partial(original_method)\n        for dec in decorators:\n            bound_method = dec(bound_method)\n        # Create a wrapper function to preserve attributes\n        def wrapped(*args, **kwargs):\n            return bound_method(*args, **kwargs)\n        update_wrapper(wrapped, original_method)\n        return wrapped(*args, **kwargs)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "5:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/utils/decorators.py",
+        "old_str": "        original_method = method.__get__(self, type(self))\n        bound_method = partial(original_method)\n        for dec in decorators:\n            bound_method = dec(bound_method)\n        # Create a wrapper function to preserve attributes\n        def wrapped(*args, **kwargs):\n            return bound_method(*args, **kwargs)\n        update_wrapper(wrapped, original_method)\n        return wrapped(*args, **kwargs)",
+        "new_str": "        original_method = method.__get__(self, type(self))\n        # Create a wrapper function to preserve attributes\n        def wrapped(*args, **kwargs):\n            bound_method = partial(original_method)\n            for dec in decorators:\n                bound_method = dec(bound_method)\n            return bound_method(*args, **kwargs)\n        update_wrapper(wrapped, original_method)\n        return wrapped(*args, **kwargs)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "6:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/utils/decorators.py",
+        "old_str": "        original_method = method.__get__(self, type(self))\n        # Create a wrapper function to preserve attributes\n        def wrapped(*args, **kwargs):\n            bound_method = partial(original_method)\n            for dec in decorators:\n                bound_method = dec(bound_method)\n            return bound_method(*args, **kwargs)\n        update_wrapper(wrapped, original_method)\n        return wrapped(*args, **kwargs)",
+        "new_str": "        original_method = method.__get__(self, type(self))\n        # Apply decorators to a copy of the original method while preserving attributes\n        decorated = original_method\n        for dec in decorators:\n            decorated = dec(decorated)\n        # Handle the wrapped function call\n        @wraps(original_method)\n        def wrapped(*args, **kwargs):\n            return decorated(*args, **kwargs)\n        return wrapped(*args, **kwargs)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "7:str_replace_editor: str_replace"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        12
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "8:think"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        13,
+        15
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "9:submit"
+    },
+    {
+      "label": "rm",
+      "args": [
+        "/testbed/reproduce_error.py"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        14
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "10:rm"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: create",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: create",
+      "target": "3:python",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:python",
+      "target": "4:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "3:python",
+      "target": "5:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "3:python",
+      "target": "6:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "3:python",
+      "target": "7:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "3:python",
+      "target": "8:think",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:str_replace_editor: str_replace",
+      "target": "3:python",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "5:str_replace_editor: str_replace",
+      "target": "3:python",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "6:str_replace_editor: str_replace",
+      "target": "3:python",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "7:str_replace_editor: str_replace",
+      "target": "3:python",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "8:think",
+      "target": "9:submit",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "9:submit",
+      "target": "10:rm",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "10:rm",
+      "target": "9:submit",
+      "key": 0
+    }
+  ]
+}

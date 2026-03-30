@@ -1,0 +1,209 @@
+{
+  "deepseek-v3": {
+    "django__django-13933": [],
+    "matplotlib__matplotlib-26113": [],
+    "sphinx-doc__sphinx-7889": [
+      {
+        "path": "/testbed/test_generic_mock.py",
+        "step": 4,
+        "code": "from typing import TypeVar; T = TypeVar('T'); from sphinx.ext.autodoc.mock import _make_subclass; _make_subclass('Test', T)",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/test_mock.py",
+        "step": 5,
+        "code": "from typing import TypeVar\nfrom sphinx.ext.autodoc.mock import _make_subclass\n\n# Define a TypeVar\nT = TypeVar('T')\n\n# Simulate the issue by passing a TypeVar as 'name' or 'module'\ntry:\n    mock_class = _make_subclass(T, 'test_module')\n    print('Success! No TypeError raised.')\n    print(f'Mock class display name: {mock_class.__display_name__}')\nexcept Exception as e:\n    print(f'Error: {e}')",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/test_mock.py",
+        "step": 7,
+        "code": "from typing import TypeVar\nfrom sphinx.ext.autodoc.mock import _make_subclass\n\n# Define a TypeVar\nT = TypeVar('T')\n\n# Test with TypeVar as name\ntry:\n    mock_class = _make_subclass(T, 'test_module')\n    print('Success! No TypeError raised when using TypeVar as name.')\n    print(f'Mock class display name: {mock_class.__display_name__}')\nexcept Exception as e:\n    print(f'Error when using TypeVar as name: {e}')\n\n# Test with TypeVar as module\ntry:\n    mock_class2 = _make_subclass('Test', T)\n    print('\\nSuccess! No TypeError raised when using TypeVar as module.')\n    print(f'Mock class display name: {mock_class2.__display_name__}')\nexcept Exception as e:\n    print(f'\\nError when using TypeVar as module: {e}')",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "astropy__astropy-8707": [
+      {
+        "path": "test_fits_header.py",
+        "step": 11,
+        "code": "from astropy.io.fits import Header, Card\n\n# Test Header.fromstring with bytes input\nheader_bytes = b'SIMPLE  =                    T / file does conform to FITS standard             '\nheader = Header.fromstring(header_bytes)\nprint('Header.fromstring with bytes input:', header)\n\n# Test Header.fromstring with str input\nheader_str = 'SIMPLE  =                    T / file does conform to FITS standard             '\nheader = Header.fromstring(header_str)\nprint('Header.fromstring with str input:', header)\n\n# Test Card.fromstring with bytes input\ncard_bytes = b'SIMPLE  =                    T / file does conform to FITS standard             '\ncard = Card.fromstring(card_bytes)\nprint('Card.fromstring with bytes input:', card)\n\n# Test Card.fromstring with str input\ncard_str = 'SIMPLE  =                    T / file does conform to FITS standard             '\ncard = Card.fromstring(card_str)\nprint('Card.fromstring with str input:', card)",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/test_fits_header_edge_cases.py",
+        "step": 14,
+        "code": "from astropy.io.fits import Header, Card\n\n# Edge Case 1: Empty Input\ntry:\n    header_empty_bytes = b\"\"\n    header = Header.fromstring(header_empty_bytes)\n    print(\"Edge Case 1 (Empty Bytes):\", header)\nexcept Exception as e:\n    print(\"Edge Case 1 (Empty Bytes) Error:\", e)\n\ntry:\n    header_empty_str = \"\"\n    header = Header.fromstring(header_empty_str)\n    print(\"Edge Case 1 (Empty Str):\", header)\nexcept Exception as e:\n    print(\"Edge Case 1 (Empty Str) Error:\", e)\n\n# Edge Case 2: Non-ASCII Bytes\ntry:\n    header_non_ascii = b\"SIMPLE  =                    T / file does conform to FITS standard \\xff\"\n    header = Header.fromstring(header_non_ascii)\n    print(\"Edge Case 2 (Non-ASCII Bytes):\", header)\nexcept Exception as e:\n    print(\"Edge Case 2 (Non-ASCII Bytes) Error:\", e)\n\n# Edge Case 3: Invalid Card Data\ntry:\n    card_invalid = \"INVALID_CARD_DATA\"\n    card = Card.fromstring(card_invalid)\n    print(\"Edge Case 3 (Invalid Card):\", card)\nexcept Exception as e:\n    print(\"Edge Case 3 (Invalid Card) Error:\", e)",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "django__django-11999": [
+      {
+        "path": "/testbed/repro.py",
+        "step": 12,
+        "code": "from django.db import models\n\nclass FooBar(models.Model):\n    foo_bar = models.CharField('foo', choices=[(1, 'foo'), (2, 'bar')])\n    def __str__(self):\n        return self.get_foo_bar_display()\n    def get_foo_bar_display(self):\n        return 'something'\n    class Meta:\n        app_label = 'tests'\n\nf = FooBar()\nprint(f.get_foo_bar_display())\nprint(str(f))\nPY\npython /testbed/repro.py\"",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/repro2.py",
+        "step": 13,
+        "code": "import django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=['django.contrib.contenttypes', 'django.contrib.auth'],\n                   DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n                   USE_I18N=False,\n                   SECRET_KEY='x')\n\ndjango.setup()\n\nfrom django.db import models\n\nclass FooBar(models.Model):\n    foo_bar = models.CharField('foo', choices=[(1, 'foo'), (2, 'bar')])\n    def __str__(self):\n        return self.get_foo_bar_display()\n    def get_foo_bar_display(self):\n        return 'something'\n    class Meta:\n        app_label = 'tests'\n\nf = FooBar()\nprint(f.get_foo_bar_display())\nprint(str(f))\nPY\npython /testbed/repro2.py\"",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "django__django-12774": [
+      {
+        "path": "/testbed/test_in_bulk.py",
+        "step": 4,
+        "code": "from django.db import models\n\nclass Article(models.Model):\n    slug = models.CharField(max_length=255)\n\n    class Meta:\n        constraints = [\n            models.UniqueConstraint(fields=[\"slug\"], name=\"article_slug_unique\")\n        ]\n\n# Test in_bulk() with UniqueConstraint\narticles = Article.objects.in_bulk(field_name=\"slug\")\nprint(\"Test passed: in_bulk() works with UniqueConstraint\")",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/test_in_bulk.py",
+        "step": 5,
+        "code": "from django.db import models\nfrom django.db.models import UniqueConstraint\nfrom django.test import TestCase\n\nclass Article(models.Model):\n    slug = models.CharField(max_length=255)\n\n    class Meta:\n        constraints = [\n            UniqueConstraint(fields=[\"slug\"], name=\"article_slug_unique\")\n        ]\n\nclass InBulkTest(TestCase):\n    def test_in_bulk_with_unique_constraint(self):\n        # Create some test data\n        Article.objects.create(slug=\"test1\")\n        Article.objects.create(slug=\"test2\")\n\n        # Use in_bulk on the slug field (which has a UniqueConstraint)\n        result = Article.objects.in_bulk(field_name=\"slug\")\n        self.assertEqual(len(result), 2)\n        self.assertIn(\"test1\", result)\n        self.assertIn(\"test2\", result)",
+        "method_name": "test_in_bulk_with_unique_constraint",
+        "test_class_name": ""
+      }
+    ],
+    "django__django-12965": [],
+    "django__django-13033": [
+      {
+        "path": "/testbed/reproduce_issue.py",
+        "step": 14,
+        "code": "from django.db import models\nfrom django.db.models import F\n\nclass OneModel(models.Model):\n    class Meta:\n        ordering = (\"-id\",)\n    id = models.BigAutoField(primary_key=True)\n    root = models.ForeignKey(\"OneModel\", on_delete=models.CASCADE, null=True)\n    oneval = models.BigIntegerField(null=True)\n\nclass TwoModel(models.Model):\n    id = models.BigAutoField(primary_key=True)\n    record = models.ForeignKey(OneModel, on_delete=models.CASCADE)\n    twoval = models.BigIntegerField(null=True)\n\n# Problematic queryset\nqs = TwoModel.objects.filter(record__oneval__in=[1,2,3])\nqs = qs.order_by(\"record__root_id\")\nprint(\"Query with record__root_id:\")\nprint(qs.query)\n\n# Expected behavior queryset\nqs = TwoModel.objects.filter(record__oneval__in=[1,2,3])\nqs = qs.order_by(\"record__root__id\")\nprint(\"\\nQuery with record__root__id:\")\nprint(qs.query)\n\n# Workaround queryset\nqs = TwoModel.objects.filter(record__oneval__in=[1,2,3])\nqs = qs.annotate(root_id=F(\"record__root_id\"))\nqs = qs.order_by(\"root_id\")\nprint(\"\\nQuery with annotated root_id:\")\nprint(qs.query)",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/reproduce_issue.py",
+        "step": 16,
+        "code": "import os\nimport django\nfrom django.conf import settings\nfrom django.db import models\n\n# Minimal Django settings configuration\nsettings.configure(\n    INSTALLED_APPS=[\n        '\"'\"'django.contrib.contenttypes'\"'\"',\n        '\"'\"'django.contrib.auth'\"'\"',\n    ],\n    DATABASES={\n        '\"'\"'default'\"'\"': {\n            '\"'\"'ENGINE'\"'\"': '\"'\"'django.db.backends.sqlite3'\"'\"',\n            '\"'\"'NAME'\"'\"': '\"'\"':memory:'\"'\"',\n        }\n    }\n)\ndjango.setup()\n\n# Define models\nclass OneModel(models.Model):\n    class Meta:\n        ordering = (\"-id\",)\n    \n    id = models.BigAutoField(primary_key=True)\n    root = models.ForeignKey(\"OneModel\", on_delete=models.CASCADE, null=True)\n    oneval = models.BigIntegerField(null=True)\n\nclass TwoModel(models.Model):\n    id = models.BigAutoField(primary_key=True)\n    record = models.ForeignKey(OneModel, on_delete=models.CASCADE)\n    twoval = models.BigIntegerField(null=True)\n\n# Create tables\nfrom django.db import connection\nwith connection.schema_editor() as editor:\n    editor.create_model(OneModel)\n    editor.create_model(TwoModel)\n\n# Test the problematic queryset\nqs = TwoModel.objects.filter(record__oneval__in=[1,2,3])\nqs = qs.order_by(\"record__root_id\")\nprint(qs.query)",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "django__django-13512": [],
+    "django__django-14787": [
+      {
+        "path": "/testbed/reproduce_error.py",
+        "step": 3,
+        "code": "from django.utils.decorators import method_decorator\nfrom functools import wraps\n\ndef logger(func):\n    @wraps(func)\n    def inner(*args, **kwargs):\n        try:\n            result = func(*args, **kwargs)\n        except Exception as e:\n            result = str(e)\n        finally:\n            print(f\"{func.__name__} called with args: {args} and kwargs: {kwargs} resulting: {result}\")\n        return result\n    return inner\n\nclass Test:\n    @method_decorator(logger)\n    def hello_world(self):\n        return \"hello\"\n\n# This should raise an AttributeError as described in the PR\ntest = Test()\ntest.hello_world()",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "pydata__xarray-7229": [
+      {
+        "path": "/testbed/reproduce_error.py",
+        "step": 1,
+        "code": "import xarray as xr\nds = xr.tutorial.load_dataset(\"air_temperature\")\nprint(xr.where(True, ds.air, ds.air, keep_attrs=True).time.attrs)",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "pytest-dev__pytest-7324": [
+      {
+        "path": "/testbed/test_expression.py",
+        "step": 7,
+        "code": "from _pytest.mark.expression import Expression\n\n# Test basic functionality with special constants\nprint(\"Testing Expression with special constants:\")\ntry:\n    Expression.compile(\"False\")\n    print(\"SUCCESS: False compiled successfully\")\nexcept Exception as e:\n    print(f\"FAILURE: False failed with {type(e).__name__}: {e}\")\n\ntry:\n    Expression.compile(\"True\")\n    print(\"SUCCESS: True compiled successfully\")\nexcept Exception as e:\n    print(f\"FAILURE: True failed with {type(e).__name__}: {e}\")\n\ntry:\n    Expression.compile(\"None\")\n    print(\"SUCCESS: None compiled successfully\")\nexcept Exception as e:\n    print(f\"FAILURE: None failed with {type(e).__name__}: {e}\")",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ]
+  },
+  "gpt-5-mini": {
+    "django__django-11333": [
+      {
+        "path": "/testbed/repro_get_resolver.py",
+        "step": 23,
+        "code": "from django.conf import settings\nfrom django.urls.resolvers import get_resolver\nfrom django.urls.base import set_urlconf\n\n# Configure minimal settings if not already configured\nif not getattr(settings, 'configured', False):\n    settings.configure(ROOT_URLCONF='tests.urls')\n\nprint('settings.ROOT_URLCONF =', settings.ROOT_URLCONF)\n\n# Call get_resolver before any set_urlconf\nr1 = get_resolver(None)\nprint('r1 urlconf_name:', r1.urlconf_name)\n\n# Simulate request handling which sets thread-local urlconf\nset_urlconf('tests.urls')\n\n# Call get_resolver after set_urlconf\nr2 = get_resolver('tests.urls')\nprint('r2 urlconf_name:', r2.urlconf_name)\n\nprint('r1 is r2?', r1 is r2)\n\n# Clear cache and call again to ensure cache_clear works\nget_resolver.cache_clear()\n\nr3 = get_resolver(None)\nprint('After cache_clear, r3 is r1?', r3 is r1)",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "django__django-15731": [
+      {
+        "path": "/testbed/repro.py",
+        "step": 12,
+        "code": "import inspect\nfrom django.db.models.manager import Manager\n\nm = Manager()\nprint('bound manager bulk_create signature:', inspect.signature(m.bulk_create))\nprint('class manager bulk_create signature:', inspect.signature(Manager.bulk_create))\nPY\npython /testbed/repro.py\"",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "django__django-13089": [
+      {
+        "path": "reproduce_cull.py",
+        "step": 29,
+        "code": "# Reproduce script for cache.backends.db._cull None fetchone case\n\nclass FakeCursor:\n    def __init__(self, fetchone_responses):\n        self._responses = list(fetchone_responses)\n        self.executed = []\n\n    def execute(self, sql, params=None):\n        self.executed.append((sql, params))\n\n    def fetchone(self):\n        if not self._responses:\n            return None\n        return self._responses.pop(0)\n\n\ndef original_behaviour_simulation():\n    # Simulate the original code which does cursor.fetchone()[0]\n    cursor = FakeCursor([(100,), None])\n    try:\n        # First fetchone used to get COUNT(*)\n        num = cursor.fetchone()[0]\n        # Suppose num > max_entries, cull_num computed\n        cull_num = num // 1\n        cursor.execute('culling sql', [cull_num])\n        # This fetchone returns None, original code would do [0] on it\n        val = cursor.fetchone()[0]\n        print('Original behaviour value:', val)\n    except Exception as e:\n        print('Original behaviour raised:', type(e).__name__, e)\n\n\ndef fixed_behaviour_simulation():\n    # Simulate the fixed code which checks the row before indexing\n    cursor = FakeCursor([(100,), None])\n    try:\n        num = cursor.fetchone()[0]\n        cull_num = num // 1\n        cursor.execute('culling sql', [cull_num])\n        row = cursor.fetchone()\n        if row and row[0] is not None:\n            print('Would delete using key:', row[0])\n        else:\n            print('No rows to delete, skipping. (fixed behaviour)')\n    except Exception as e:\n        print('Fixed behaviour raised:', type(e).__name__, e)\n\n\nif __name__ == '__main__':\n    print('Simulating original behaviour:')\n    original_behaviour_simulation()\n    print('\\nSimulating fixed behaviour:')\n    fixed_behaviour_simulation()\nPY\n\npython reproduce_cull.py\n\"",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "reproduce_db_cull.py",
+        "step": 33,
+        "code": "from django.core.cache.backends.db import DatabaseCache\nfrom types import SimpleNamespace\nfrom datetime import datetime\n\n# Fake ops with needed methods\nclass FakeOps:\n    def __init__(self, table):\n        self._table = table\n    def quote_name(self, name):\n        return name\n    def adapt_datetimefield_value(self, val):\n        return val\n    def cache_key_culling_sql(self):\n        # Return SQL that would normally return a single cache_key or nothing\n        return 'SELECT cache_key FROM %s ORDER BY cache_key LIMIT 1 OFFSET %%s'\n\nclass FakeConnection:\n    def __init__(self, table, fetchone_responses):\n        self.ops = FakeOps(table)\n        self._fetchone_responses = list(fetchone_responses)\n    def cursor(self):\n        conn = self\n        class Ctx:\n            def __enter__(self_inner):\n                return self_inner\n            def __exit__(self_inner, exc_type, exc, tb):\n                return False\n            def execute(self_inner, sql, params=None):\n                # emulate executing; do nothing\n                pass\n            def fetchone(self_inner):\n                if not conn._fetchone_responses:\n                    return None\n                return conn._fetchone_responses.pop(0)\n        return Ctx()\n\n# Create a DatabaseCache instance (table name and empty params)\ncache = DatabaseCache('test_table', {})\n# set attributes used\ncache._cull_frequency = 3\ncache._max_entries = 10\ncache._table = 'test_table'\ncache.cache_model_class = SimpleNamespace(_meta=SimpleNamespace(app_label='django_cache'))\n\n# Monkeypatch connections to return our fake connection\nimport django\nfrom django import db\norig_connections = db.connections\ntry:\n    db.connections = {'default': FakeConnection('test_table', [ (15,), None ])}\n    # Call _cull with db key 'default' and a fake cursor from that connection\n    # We need to pass a cursor-like object; we'll use the cursor from connection\n    conn = db.connections['default']\n    with conn.cursor() as cursor:\n        # now call _cull which will use connections[db] internally\n        # This should not raise\n        cache._cull('default', cursor, datetime.now())\n    print('No exception raised (fixed).')\nfinally:\n    db.connections = orig_connections\nPY\n\npython reproduce_db_cull.py\n\"",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "matplotlib__matplotlib-20488": [
+      {
+        "path": "/testbed/reproduce.py",
+        "step": 17,
+        "code": "import sys\nsys.path.insert(0, '/testbed')\nimport numpy as np\nfrom matplotlib import colors\n\ndef run():\n    data = np.full((5,5), -1, dtype=np.float64)\n    data[0:2,:] = 1e20\n    norm = colors.LogNorm(vmin=100, vmax=data.max())\n    print('vmin, vmax:', norm.vmin, norm.vmax)\n    res = norm(data)\n    print('result OK, dtype:', type(res), 'shape:', np.shape(res))\n\nif __name__ == '__main__':\n    run()",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "pydata__xarray-4695": [
+      {
+        "path": "/testbed/repro_loc.py",
+        "step": 27,
+        "code": "import numpy as np\nfrom xarray import DataArray\n\ndef main():\n    empty = np.zeros((2,2))\n    D1 = DataArray(empty, dims=['\"'\"'dim1'\"'\"', '\"'\"'dim2'\"'\"'],   coords={'\"'\"'dim1'\"'\"':['\"'\"'x'\"'\"', '\"'\"'y'\"'\"'], '\"'\"'dim2'\"'\"':['\"'\"'a'\"'\"', '\"'\"'b'\"'\"']})\n    D2 = DataArray(empty, dims=['\"'\"'dim1'\"'\"', '\"'\"'method'\"'\"'], coords={'\"'\"'dim1'\"'\"':['\"'\"'x'\"'\"', '\"'\"'y'\"'\"'], '\"'\"'method'\"'\"':['\"'\"'a'\"'\"', '\"'\"'b'\"'\"']})\n\n    print(D1.loc[dict(dim1='\"'\"'x'\"'\"', dim2='\"'\"'a'\"'\"')])    # works\n    print(D2.loc[dict(dim1='\"'\"'x'\"'\"', method='\"'\"'a'\"'\"')])  # should work now\n\nif __name__ == '\"'\"'__main__'\"'\"':\n    main()\n' --view_range  --old_str '' --new_str '' --insert_line 0",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "sphinx-doc__sphinx-9258": [],
+    "sympy__sympy-18698": [
+      {
+        "path": "reproduce.py",
+        "step": 29,
+        "code": "from sympy import sqf_list\nfrom sympy.abc import x\nexpr = (x**2 + 1) * (x - 1)**2 * (x - 2)**3 * (x - 3)**3\nprint('sqf_list(expr) =', sqf_list(expr))\nexpr2 = x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2\nprint('sqf_list(expr2) =', sqf_list(expr2))\nexpr3 = 2*(x + 1)**3 * x**4\nprint('sqf_list_include via Poly for expr3:')\nfrom sympy import Poly\nprint(Poly(expr3).sqf_list_include())\nprint(Poly(expr3).sqf_list_include(all=True))\nprint('\\nTop-level sqf_list for expr3:')\nprint(sqf_list(expr3))\nPY\npython reproduce.py",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ],
+    "sympy__sympy-23413": [
+      {
+        "path": "/testbed/reproduce_hnf.py",
+        "step": 7,
+        "code": "from sympy import Matrix\nfrom sympy.matrices.normalforms import hermite_normal_form\n\nA = Matrix([[5,8,12],[0,0,1]])\n# emulate np.flip -> reverse both axes\nB = A[::-1, ::-1]\nprint('A=')\nprint(A)\nprint('B=flip(A)=')\nprint(B)\nC = B.T\nprint('C=B.T=')\nprint(C)\nH = hermite_normal_form(C)\nprint('H=hnf(C)=')\nprint(H)\n# now .T then flip back\nH_back = H.T[::-1, ::-1]\nprint('H_back=flip(hnf(flip(A).T).T)=')\nprint(H_back)",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/debug_hnf.py",
+        "step": 24,
+        "code": "from sympy.polys.matrices.domainmatrix import DomainMatrix\nfrom sympy.polys.domains import ZZ\n\nA = DomainMatrix.from_list([[1,12],[0,8],[0,5]], ZZ)\nprint('Input DomainMatrix A:')\nprint(A.to_list())\n\nm,n = A.shape\nrows = min(m,n)\nM = A.to_dense().rep.copy()\nprint('Initial rep M:')\nfor row in M:\n    print(row)\n\nk = n\nfor i in range(m - 1, m - 1 - rows, -1):\n    print('\\nProcessing row i=',i,'k before',k)\n    k -= 1\n    for j in range(k - 1, -1, -1):\n        if M[i][j] != 0:\n            print('  make zero at M[%d][%d] by gcdex of M[%d][%d]=%s and M[%d][%d]=%s' % (i,j,i,k,str(M[i][k]),i,j,str(M[i][j])))\n            # compute _gcdex locally\n            from sympy.polys.domains import ZZ as _ZZ\n            def _gcdex(a,b):\n                x,y,g = _ZZ.gcdex(a,b)\n                if a != 0 and b % a == 0:\n                    y = 0\n                    x = -1 if a < 0 else 1\n                return x,y,g\n            u,v,d = _gcdex(M[i][k], M[i][j])\n            r,s = M[i][k] // d, M[i][j] // d\n            # add_columns: replace cols k and j\n            for rr in range(len(M)):\n                e = M[rr][k]\n                M[rr][k] = u*e + v*M[rr][j]\n                M[rr][j] = -s*e + r*M[rr][j]\n            print('  after add_columns, row i now:', [row[i] for row in M])\n    b = M[i][k]\n    print('  b = M[%d][%d] = %s' % (i,k,b))\n    if b == 0:\n        print('  b is zero, increment k')\n        k += 1\n    else:\n        if b < 0:\n            # multiply column k by -1\n            for rr in range(len(M)):\n                M[rr][k] = -M[rr][k]\n            b = -b\n            print('  made b positive, new b=',b)\n        # reduce entries to right\n        for j in range(k + 1, n):\n            q = M[i][j] // b\n            for rr in range(len(M)):\n                e = M[rr][j]\n                M[rr][j] = e - q*M[rr][k]\n        print('  after reduction, row i entries:', [row[i] for row in M])\n    print('  M now:')\n    for row in M:\n        print(row)\nprint('\\nFinal k=',k)\nprint('Final M:')\nfor row in M:\n    print(row)\nprint('Returned columns from k:',k,'->')\nres = [row[k:] for row in M]\nfor row in res:\n    print(row)",
+        "method_name": "",
+        "test_class_name": ""
+      },
+      {
+        "path": "/testbed/debug_hnf2.py",
+        "step": 47,
+        "code": "from sympy.polys.matrices.normalforms import _gcdex\nfrom sympy.polys.matrices.normalforms import _hermite_normal_form\nfrom sympy.polys.matrices.domainmatrix import DomainMatrix\nfrom sympy.polys.domains import ZZ\nA = DomainMatrix([[1,12],[0,8],[0,5]], (3,2), ZZ)\nprint('Initial A:')\nfor row in A.to_dense().rep:\n    print(row)\n\n# replicate current _hermite_normal_form logic with prints\nm,n = A.shape\nrows = min(m,n)\nM = A.to_dense().rep.copy()\nk = n\nfor i in range(m - 1, m - 1 - rows, -1):\n    print('\\nRow i=',i,'k before',k)\n    k -= 1\n    # swap if pivot zero\n    if M[i][k] == 0:\n        print('  pivot M[%d][%d] is zero, searching left then right' % (i,k))\n        found=False\n        for jj in range(k-1,-1,-1):\n            if M[i][jj]!=0:\n                print('  swapping columns',k,'and',jj)\n                for rr in range(m):\n                    M[rr][k], M[rr][jj] = M[rr][jj], M[rr][k]\n                found=True\n                break\n        if not found:\n            for jj in range(k+1,n):\n                if M[i][jj]!=0:\n                    print('  swapping columns',k,'and',jj)\n                    for rr in range(m):\n                        M[rr][k], M[rr][jj] = M[rr][jj], M[rr][k]\n                    found=True\n                    break\n    print('  After possible swap, row i entries:', [M[r][k] for r in range(m)])\n    # clear left\n    for j in range(k - 1, -1, -1):\n        if M[i][j] != 0:\n            print('  clearing left col j=',j,'with k=',k)\n            u,v,d = _gcdex(M[i][k], M[i][j])\n            r,s = (M[i][k]//d, M[i][j]//d)\n            for rr in range(m):\n                e = M[rr][k]\n                M[rr][k] = u*e + v*M[rr][j]\n                M[rr][j] = -s*e + r*M[rr][j]\n            print('   after clear, row i entries:', [M[i] for M in M])\n    b = M[i][k]\n    print('  b=',b)\n    if b==0:\n        k += 1\n        print('  b zero, increment k to',k)\n    else:\n        if b<0:\n            for rr in range(m):\n                M[rr][k] = -M[rr][k]\n            b = -b\n            print('  made b positive b=',b)\n        for j in range(k+1,n):\n            q = M[i][j]//b\n            if q!=0:\n                print('  reducing col',j,'by q=',q)\n                for rr in range(m):\n                    e = M[rr][j]\n                    M[rr][j] = e - q*M[rr][k]\n    print('  M now:')\n    for row in M:\n        print(row)\nprint('\\nFinal k=',k)\nprint('Final M:')\nfor row in M:\n    print(row)\nprint('Return M[:,k:]=')\nfor row in [r[k:] for r in M]:\n    print(row)",
+        "method_name": "",
+        "test_class_name": ""
+      }
+    ]
+  }
+}

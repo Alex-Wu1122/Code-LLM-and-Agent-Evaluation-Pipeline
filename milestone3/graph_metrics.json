@@ -1,0 +1,166 @@
+{
+  "gpt-5-mini": {
+    "django__django-11333": {
+      "NodeCount": 34.0,
+      "TempEdgeCount": 37.0,
+      "LoopCount": 3.0,
+      "AvgLoopLength": 8.0,
+      "StructuralEdgeCount": 4.0,
+      "StructuralBreadth": 6.0
+    },
+    "django__django-15731": {
+      "NodeCount": 15.0,
+      "TempEdgeCount": 15.0,
+      "LoopCount": 1.0,
+      "AvgLoopLength": 3.0,
+      "StructuralEdgeCount": 3.0,
+      "StructuralBreadth": 4.0
+    },
+    "django__django-13089": {
+      "NodeCount": 38.0,
+      "TempEdgeCount": 42.0,
+      "LoopCount": 2.0,
+      "AvgLoopLength": 2.5,
+      "StructuralEdgeCount": 1.0,
+      "StructuralBreadth": 3.0
+    },
+    "matplotlib__matplotlib-20488": {
+      "NodeCount": 83.0,
+      "TempEdgeCount": 116.0,
+      "LoopCount": 84.0,
+      "AvgLoopLength": 9.988095238095237,
+      "StructuralEdgeCount": 1.0,
+      "StructuralBreadth": 10.0
+    },
+    "pydata__xarray-4695": {
+      "NodeCount": 39.0,
+      "TempEdgeCount": 54.0,
+      "LoopCount": 16.0,
+      "AvgLoopLength": 4.25,
+      "StructuralEdgeCount": 0.0,
+      "StructuralBreadth": 3.0
+    },
+    "sphinx-doc__sphinx-9258": {
+      "NodeCount": 20.0,
+      "TempEdgeCount": 33.0,
+      "LoopCount": 4.0,
+      "AvgLoopLength": 4.5,
+      "StructuralEdgeCount": 0.0,
+      "StructuralBreadth": 3.0
+    },
+    "sympy__sympy-18698": {
+      "NodeCount": 43.0,
+      "TempEdgeCount": 62.0,
+      "LoopCount": 17.0,
+      "AvgLoopLength": 5.0588235294117645,
+      "StructuralEdgeCount": 0.0,
+      "StructuralBreadth": 3.0
+    },
+    "sympy__sympy-23413": {
+      "NodeCount": 105.0,
+      "TempEdgeCount": 144.0,
+      "LoopCount": 313.0,
+      "AvgLoopLength": 13.003194888178914,
+      "StructuralEdgeCount": 0.0,
+      "StructuralBreadth": 1.0
+    }
+  },
+  "deepseek-v3": {
+    "django__django-13933": {
+      "NodeCount": 7.0,
+      "TempEdgeCount": 7.0,
+      "LoopCount": 1.0,
+      "AvgLoopLength": 1.0,
+      "StructuralEdgeCount": 2.0,
+      "StructuralBreadth": 1.0
+    },
+    "matplotlib__matplotlib-26113": {
+      "NodeCount": 12.0,
+      "TempEdgeCount": 15.0,
+      "LoopCount": 3.0,
+      "AvgLoopLength": 2.6666666666666665,
+      "StructuralEdgeCount": 7.0,
+      "StructuralBreadth": 4.0
+    },
+    "sphinx-doc__sphinx-7889": {
+      "NodeCount": 13.0,
+      "TempEdgeCount": 14.0,
+      "LoopCount": 2.0,
+      "AvgLoopLength": 2.5,
+      "StructuralEdgeCount": 1.0,
+      "StructuralBreadth": 1.0
+    },
+    "astropy__astropy-8707": {
+      "NodeCount": 16.0,
+      "TempEdgeCount": 18.0,
+      "LoopCount": 3.0,
+      "AvgLoopLength": 5.0,
+      "StructuralEdgeCount": 5.0,
+      "StructuralBreadth": 2.0
+    },
+    "django__django-11999": {
+      "NodeCount": 25.0,
+      "TempEdgeCount": 29.0,
+      "LoopCount": 4.0,
+      "AvgLoopLength": 6.25,
+      "StructuralEdgeCount": 1.0,
+      "StructuralBreadth": 7.0
+    },
+    "django__django-12774": {
+      "NodeCount": 33.0,
+      "TempEdgeCount": 47.0,
+      "LoopCount": 19.0,
+      "AvgLoopLength": 4.578947368421052,
+      "StructuralEdgeCount": 3.0,
+      "StructuralBreadth": 2.0
+    },
+    "django__django-12965": {
+      "NodeCount": 12.0,
+      "TempEdgeCount": 13.0,
+      "LoopCount": 1.0,
+      "AvgLoopLength": 9.0,
+      "StructuralEdgeCount": 3.0,
+      "StructuralBreadth": 3.0
+    },
+    "django__django-13033": {
+      "NodeCount": 18.0,
+      "TempEdgeCount": 21.0,
+      "LoopCount": 4.0,
+      "AvgLoopLength": 4.75,
+      "StructuralEdgeCount": 7.0,
+      "StructuralBreadth": 2.0
+    },
+    "django__django-13512": {
+      "NodeCount": 1.0,
+      "TempEdgeCount": 3.0,
+      "LoopCount": 1.0,
+      "AvgLoopLength": 1.0,
+      "StructuralEdgeCount": 0.0,
+      "StructuralBreadth": 0.0
+    },
+    "django__django-14787": {
+      "NodeCount": 11.0,
+      "TempEdgeCount": 15.0,
+      "LoopCount": 5.0,
+      "AvgLoopLength": 2.0,
+      "StructuralEdgeCount": 1.0,
+      "StructuralBreadth": 1.0
+    },
+    "pydata__xarray-7229": {
+      "NodeCount": 8.0,
+      "TempEdgeCount": 9.0,
+      "LoopCount": 2.0,
+      "AvgLoopLength": 3.0,
+      "StructuralEdgeCount": 1.0,
+      "StructuralBreadth": 1.0
+    },
+    "pytest-dev__pytest-7324": {
+      "NodeCount": 11.0,
+      "TempEdgeCount": 13.0,
+      "LoopCount": 2.0,
+      "AvgLoopLength": 5.5,
+      "StructuralEdgeCount": 3.0,
+      "StructuralBreadth": 2.0
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "deepseek-v3": {
+    "django__django-13933": {
+      "tests": [],
+      "count": 0
+    },
+    "matplotlib__matplotlib-26113": {
+      "tests": [],
+      "count": 0
+    },
+    "sphinx-doc__sphinx-7889": {
+      "tests": [],
+      "count": 0
+    },
+    "astropy__astropy-8707": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-11999": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-12774": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-12965": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-13033": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-13512": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-14787": {
+      "tests": [
+        {
+          "path": "/testbed/reproduce_error.py",
+          "code": "from django.utils.decorators import method_decorator\nfrom functools import wraps\n\ndef logger(func):\n    @wraps(func)\n    def inner(*args, **kwargs):\n        try:\n            result = func(*args, **kwargs)\n        except Exception as e:\n            result = str(e)\n        finally:\n            print(f\"{func.__name__} called with args: {args} and kwargs: {kwargs} resulting: {result}\")\n        return result\n    return inner\n\nclass Test:\n    @method_decorator(logger)\n    def hello_world(self):\n        return \"hello\"\n\n# This should raise an AttributeError as described in the PR\ntest = Test()\ntest.hello_world()"
+        }
+      ],
+      "count": 1
+    },
+    "pydata__xarray-7229": {
+      "tests": [],
+      "count": 0
+    },
+    "pytest-dev__pytest-7324": {
+      "tests": [],
+      "count": 0
+    }
+  },
+  "gpt-5-mini": {
+    "django__django-11333": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-15731": {
+      "tests": [],
+      "count": 0
+    },
+    "django__django-13089": {
+      "tests": [],
+      "count": 0
+    },
+    "matplotlib__matplotlib-20488": {
+      "tests": [],
+      "count": 0
+    },
+    "pydata__xarray-4695": {
+      "tests": [],
+      "count": 0
+    },
+    "sphinx-doc__sphinx-9258": {
+      "tests": [],
+      "count": 0
+    },
+    "sympy__sympy-18698": {
+      "tests": [],
+      "count": 0
+    },
+    "sympy__sympy-23413": {
+      "tests": [],
+      "count": 0
+    }
+  }
+}

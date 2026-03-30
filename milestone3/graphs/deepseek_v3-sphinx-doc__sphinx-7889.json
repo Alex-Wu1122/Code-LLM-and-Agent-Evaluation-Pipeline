@@ -1,0 +1,351 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "resolved",
+    "instance_name": "sphinx-doc__sphinx-7889",
+    "debug_difficulty": "<15 min fix"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sphinx/ext/autodoc/mock.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sphinx/ext/autodoc/mock.py",
+        "old_str": "def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                   attributes: Any = None) -> Any:\n    attrs = {'__module__': module, '__display_name__': module + '.' + name}\n    attrs.update(attributes or {})\n\n    return type(name, (superclass,), attrs)",
+        "new_str": "def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                   attributes: Any = None) -> Any:\n    attrs = {'__module__': str(module), '__display_name__': f\"{str(module)}.{str(name)}\"}\n    attrs.update(attributes or {})\n\n    return type(name, (superclass,), attrs)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "2:str_replace_editor: str_replace"
+    },
+    {
+      "label": "echo",
+      "args": [
+        "from typing import TypeVar; T = TypeVar('T'); from sphinx.ext.autodoc.mock import _make_subclass; _make_subclass('Test', T)",
+        ">",
+        "/testbed/test_generic_mock.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "",
+      "command": "echo",
+      "subcommand": "",
+      "id": "3:echo"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/test_generic_mock.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "4:python"
+    },
+    {
+      "label": "echo",
+      "args": [
+        "from typing import TypeVar\nfrom sphinx.ext.autodoc.mock import _make_subclass\n\n# Define a TypeVar\nT = TypeVar('T')\n\n# Simulate the issue by passing a TypeVar as 'name' or 'module'\ntry:\n    mock_class = _make_subclass(T, 'test_module')\n    print('Success! No TypeError raised.')\n    print(f'Mock class display name: {mock_class.__display_name__}')\nexcept Exception as e:\n    print(f'Error: {e}')",
+        ">",
+        "/testbed/test_mock.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "",
+      "command": "echo",
+      "subcommand": "",
+      "id": "5:echo"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/test_mock.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation",
+        "validation"
+      ],
+      "step_indices": [
+        4,
+        6
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "6:python"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sphinx/ext/autodoc/mock.py",
+        "old_str": "def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                   attributes: Any = None) -> Any:\n    attrs = {'__module__': str(module), '__display_name__': f\"{str(module)}.{str(name)}\"}\n    attrs.update(attributes or {})\n\n    return type(name, (superclass,), attrs)",
+        "new_str": "def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                   attributes: Any = None) -> Any:\n    attrs = {'__module__': str(module), '__display_name__': f\"{str(module)}.{str(name)}\"}\n    attrs.update(attributes or {})\n\n    return type(str(name), (superclass,), attrs)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "7:str_replace_editor: str_replace"
+    },
+    {
+      "label": "echo",
+      "args": [
+        "from typing import TypeVar\nfrom sphinx.ext.autodoc.mock import _make_subclass\n\n# Define a TypeVar\nT = TypeVar('T')\n\n# Test with TypeVar as name\ntry:\n    mock_class = _make_subclass(T, 'test_module')\n    print('Success! No TypeError raised when using TypeVar as name.')\n    print(f'Mock class display name: {mock_class.__display_name__}')\nexcept Exception as e:\n    print(f'Error when using TypeVar as name: {e}')\n\n# Test with TypeVar as module\ntry:\n    mock_class2 = _make_subclass('Test', T)\n    print('\\nSuccess! No TypeError raised when using TypeVar as module.')\n    print(f'Mock class display name: {mock_class2.__display_name__}')\nexcept Exception as e:\n    print(f'\\nError when using TypeVar as module: {e}')",
+        ">",
+        "/testbed/test_mock.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "",
+      "command": "echo",
+      "subcommand": "",
+      "id": "8:echo"
+    },
+    {
+      "label": "python",
+      "args": [],
+      "flags": {
+        "c": "from typing import TypeVar; from sphinx.ext.autodoc.mock import _make_subclass; T = TypeVar('T'); U = TypeVar('U'); mock_class = _make_subclass(T, U); print(f'Success! Mock class display name: {mock_class.__display_name__}')"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "9:python"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "10:think"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        9,
+        11
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "11:submit"
+    },
+    {
+      "label": "rm",
+      "args": [
+        "test_mock.py",
+        "test_generic_mock.py"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "12:rm"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: str_replace",
+      "target": "3:echo",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "3:echo",
+      "target": "4:python",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "4:python",
+      "target": "5:echo",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "5:echo",
+      "target": "6:python",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "6:python",
+      "target": "7:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:python",
+      "target": "9:python",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "7:str_replace_editor: str_replace",
+      "target": "8:echo",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "8:echo",
+      "target": "6:python",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "9:python",
+      "target": "10:think",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "10:think",
+      "target": "11:submit",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "11:submit",
+      "target": "12:rm",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "12:rm",
+      "target": "11:submit",
+      "key": 0
+    }
+  ]
+}

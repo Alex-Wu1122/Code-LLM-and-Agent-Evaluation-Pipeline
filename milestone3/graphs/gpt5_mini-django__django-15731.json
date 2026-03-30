@@ -1,0 +1,474 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "resolved",
+    "instance_name": "django__django-15731",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed",
+        "file_text": "",
+        "view_range": [],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed",
+        "file_text": "",
+        "view_range": [
+          1,
+          -1
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/",
+        "file_text": "",
+        "view_range": [
+          1,
+          -1
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "2:str_replace_editor: view"
+    },
+    {
+      "label": "ls",
+      "args": [
+        "/testbed"
+      ],
+      "flags": {
+        "l": true,
+        "a": true
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "",
+      "command": "ls",
+      "subcommand": "",
+      "id": "3:ls"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/manager.py",
+        "file_text": "",
+        "view_range": [
+          1,
+          400
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "4:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/manager.py",
+        "file_text": "",
+        "view_range": [
+          1,
+          214
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "5:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/query.py",
+        "file_text": "",
+        "view_range": [
+          1,
+          200
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "6:str_replace_editor: view"
+    },
+    {
+      "label": "grep",
+      "args": [
+        "|",
+        "sed"
+      ],
+      "flags": {
+        "n": "1,200p",
+        "R": "/testbed"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "7:grep"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/db/models/query.py",
+        "file_text": "",
+        "view_range": [
+          720,
+          820
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "8:str_replace_editor: view"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/django/db/models/query.py"
+      ],
+      "flags": {
+        "n": "820,1000p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        9
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "9:sed"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/db/models/manager.py",
+        "file_text": "",
+        "view_range": [
+          1,
+          214
+        ],
+        "old_str": "    def _get_queryset_methods(cls, queryset_class):\n        def create_method(name, method):\n            def manager_method(self, *args, **kwargs):\n                return getattr(self.get_queryset(), name)(*args, **kwargs)\n\n            manager_method.__name__ = method.__name__\n            manager_method.__doc__ = method.__doc__\n            return manager_method\n",
+        "new_str": "    def _get_queryset_methods(cls, queryset_class):\n        from functools import wraps\n\n        def create_method(name, method):\n            @wraps(method)\n            def manager_method(self, *args, **kwargs):\n                return getattr(self.get_queryset(), name)(*args, **kwargs)\n\n            return manager_method\n",
+        "insert_line": 0,
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "10:str_replace_editor: str_replace"
+    },
+    {
+      "label": "bash",
+      "args": [
+        "-lc",
+        "\"cat",
+        ">",
+        "/testbed/repro.py",
+        "import inspect\nfrom django.db.models.manager import Manager\n\nm = Manager()\nprint('bound manager bulk_create signature:', inspect.signature(m.bulk_create))\nprint('class manager bulk_create signature:', inspect.signature(Manager.bulk_create))"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        11
+      ],
+      "tool": "",
+      "command": "bash",
+      "subcommand": "",
+      "id": "11:bash"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        12,
+        14
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "12:submit"
+    },
+    {
+      "label": "rm",
+      "args": [],
+      "flags": {
+        "f": "/testbed/repro.py"
+      },
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        13
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "13:rm"
+    },
+    {
+      "label": "ls",
+      "args": [
+        "/testbed",
+        "|",
+        "sed"
+      ],
+      "flags": {
+        "l": true,
+        "a": true,
+        "n": "1,120p"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        13
+      ],
+      "tool": "",
+      "command": "ls",
+      "subcommand": "",
+      "id": "14:ls"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: view",
+      "target": "3:ls",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "2:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:ls",
+      "target": "4:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:str_replace_editor: view",
+      "target": "5:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "4:str_replace_editor: view",
+      "target": "5:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:str_replace_editor: view",
+      "target": "6:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:str_replace_editor: view",
+      "target": "7:grep",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "7:grep",
+      "target": "8:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "8:str_replace_editor: view",
+      "target": "9:sed",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "9:sed",
+      "target": "10:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "10:str_replace_editor: str_replace",
+      "target": "11:bash",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "11:bash",
+      "target": "12:submit",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "12:submit",
+      "target": "13:rm",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "13:rm",
+      "target": "14:ls",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "14:ls",
+      "target": "12:submit",
+      "key": 0
+    }
+  ]
+}

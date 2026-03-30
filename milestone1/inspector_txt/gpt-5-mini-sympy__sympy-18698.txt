@@ -1,0 +1,14 @@
+THOUGHT:                                                                                                                                                                                                      
+                                                                                                                                                                                                              
+                                                                                                                                                                                                              
+ACTION:                                                                                                                                                                                                       
+grep -R "def sqf_list" -n sympy || true                                                                                                                                                                       
+                                                                                                                                                                                                              
+OBSERVATION:                                                                                                                                                                                                  
+sympy/polys/polyclasses.py:784:    def sqf_list(f, all=False):                                                                                                                                                
+sympy/polys/polyclasses.py:789:    def sqf_list_include(f, all=False):                                                                                                                                        
+sympy/polys/rings.py:2457:    def sqf_list(f, all=False):                                                                                                                                                     
+sympy/polys/polytools.py:3210:    def sqf_list(f, all=False):                                                                                                                                                 
+sympy/polys/polytools.py:3239:    def sqf_list_include(f, all=False):                                                                                                                                         
+sympy/polys/polytools.py:6204:def sqf_list(f, *gens, **args):                                                                                                                                                 
+
